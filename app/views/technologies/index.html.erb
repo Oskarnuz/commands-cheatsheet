@@ -1,0 +1,42 @@
+<div class="page-header">
+  <h1>Tecnologías</h1>
+  <p class="subtitle">Explora los comandos de tus herramientas favoritas de desarrollo</p>
+</div>
+
+<% if @technologies.any? %>
+  <div class="technologies-grid">
+    <% @technologies.each do |technology| %>
+      <div class="technology-card">
+        <div class="technology-header">
+          <% if technology.icon.present? %>
+            <span class="technology-icon"><%= technology.icon %></span>
+          <% else %>
+            <span class="technology-icon">📘</span>
+          <% end %>
+          <h2><%= link_to technology.name, technology_path(technology) %></h2>
+        </div>
+        <p class="technology-description"><%= truncate(technology.description, length: 150) %></p>
+        <div class="technology-footer">
+          <span class="badge"><%= technology.commands.count %> comandos</span>
+          <% if logged_in? %>
+            <div class="technology-actions">
+              <%= link_to "Editar", edit_technology_path(technology), class: "btn btn-sm btn-secondary" %>
+              <%= button_to "Eliminar", technology_path(technology), method: :delete,
+                  data: { turbo_confirm: "¿Estás seguro?" }, class: "btn btn-sm btn-danger" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <h2>No hay tecnologías aún</h2>
+    <p>Comienza agregando tu primera tecnología</p>
+    <% if logged_in? %>
+      <%= link_to "Crear Tecnología", new_technology_path, class: "btn btn-primary" %>
+    <% else %>
+      <%= link_to "Iniciar Sesión", login_path, class: "btn btn-primary" %>
+    <% end %>
+  </div>
+<% end %>

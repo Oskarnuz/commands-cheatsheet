@@ -1,0 +1,71 @@
+<div class="breadcrumb">
+  <%= link_to "Tecnologías", root_path %> / <%= @technology.name %>
+</div>
+
+<div class="technology-header-detail">
+  <div class="header-content">
+    <% if @technology.icon.present? %>
+      <span class="technology-icon-large"><%= @technology.icon %></span>
+    <% end %>
+    <div>
+      <h1><%= @technology.name %></h1>
+      <p><%= @technology.description %></p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <% if logged_in? %>
+      <%= link_to "Nuevo Comando", new_technology_command_path(@technology), class: "btn btn-primary" %>
+      <%= link_to "Editar Tecnología", edit_technology_path(@technology), class: "btn btn-secondary" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="search-box">
+  <%= form_with url: technology_path(@technology), method: :get, class: "search-form-inline" do |f| %>
+    <%= f.text_field :query, placeholder: "Filtrar comandos...", value: params[:query], class: "search-input-inline" %>
+    <%= f.submit "Buscar", class: "btn btn-search" %>
+    <% if params[:query].present? %>
+      <%= link_to "Limpiar", technology_path(@technology), class: "btn btn-secondary" %>
+    <% end %>
+  <% end %>
+</div>
+
+<% if @commands.any? %>
+  <% commands_by_category = @commands.group_by { |cmd| cmd.category.presence || "General" } %>
+
+  <% commands_by_category.each do |category, commands| %>
+    <div class="commands-section">
+      <h2 class="category-title"><%= category %></h2>
+      <div class="commands-list">
+        <% commands.each do |command| %>
+          <div class="command-item">
+            <div class="command-header">
+              <h3><%= command.title %></h3>
+              <% if logged_in? %>
+                <div class="command-actions">
+                  <%= link_to "Editar", edit_technology_command_path(@technology, command), class: "btn btn-sm btn-secondary" %>
+                  <%= button_to "Eliminar", technology_command_path(@technology, command), method: :delete,
+                      data: { turbo_confirm: "¿Estás seguro?" }, class: "btn btn-sm btn-danger" %>
+                </div>
+              <% end %>
+            </div>
+            <% if command.description.present? %>
+              <p class="command-description"><%= command.description %></p>
+            <% end %>
+            <div class="command-code">
+              <code><%= command.code %></code>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <div class="empty-state">
+    <h2>No hay comandos aún</h2>
+    <p>Comienza agregando comandos para <%= @technology.name %></p>
+    <% if logged_in? %>
+      <%= link_to "Crear Comando", new_technology_command_path(@technology), class: "btn btn-primary" %>
+    <% end %>
+  </div>
+<% end %>

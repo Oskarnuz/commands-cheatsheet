@@ -1,0 +1,39 @@
+<%= form_with model: [technology, command], class: "form-card" do |f| %>
+  <% if command.errors.any? %>
+    <div class="error-messages">
+      <h3><%= pluralize(command.errors.count, "error") %> impidió guardar:</h3>
+      <ul>
+        <% command.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :title, "Título" %>
+    <%= f.text_field :title, class: "form-control", placeholder: "Ej: Crear un nuevo branch" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :category, "Categoría" %>
+    <%= f.text_field :category, class: "form-control", placeholder: "Ej: Branches, Migraciones, etc." %>
+    <small class="form-hint">Agrupa comandos similares en categorías</small>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :description, "Descripción (opcional)" %>
+    <%= f.text_area :description, rows: 3, class: "form-control", placeholder: "Explica qué hace este comando..." %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :code, "Comando" %>
+    <%= f.text_area :code, rows: 4, class: "form-control code-input", placeholder: "git checkout -b nueva-rama" %>
+    <small class="form-hint">El comando o código a ejecutar</small>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancelar", technology_path(technology), class: "btn btn-secondary" %>
+  </div>
+<% end %>

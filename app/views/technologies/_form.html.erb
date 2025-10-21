@@ -1,0 +1,33 @@
+<%= form_with model: technology, class: "form-card" do |f| %>
+  <% if technology.errors.any? %>
+    <div class="error-messages">
+      <h3><%= pluralize(technology.errors.count, "error") %> impidió guardar:</h3>
+      <ul>
+        <% technology.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :name, "Nombre" %>
+    <%= f.text_field :name, class: "form-control", placeholder: "Ej: Git, Docker, Rails..." %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :description, "Descripción" %>
+    <%= f.text_area :description, rows: 4, class: "form-control", placeholder: "Describe la tecnología..." %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :icon, "Icono (emoji)" %>
+    <%= f.text_field :icon, class: "form-control", placeholder: "🔀 (opcional)" %>
+    <small class="form-hint">Puedes usar emojis como icono, por ejemplo: 🔀 🐳 🚂 🗄️</small>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancelar", (technology.persisted? ? technology_path(technology) : root_path), class: "btn btn-secondary" %>
+  </div>
+<% end %>

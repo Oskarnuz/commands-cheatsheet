@@ -1,71 +1,169 @@
-# 🚀 Repositorio de Comandos de Desarrollo
+# Commands Cheatsheet - Aplicación Web
 
-Colección de comandos útiles para desarrollo diario organizados por tecnología.
+Una aplicación web moderna construida con Ruby on Rails para gestionar y consultar comandos de desarrollo de múltiples tecnologías.
 
-## 📁 Estructura del Repositorio
+## ✨ Características
+
+- 🌐 **Visualización pública**: Navega por todas las tecnologías y comandos sin autenticación
+- 🔐 **Sistema de autenticación**: Inicia sesión para gestionar contenido
+- 🔍 **Búsqueda avanzada**: Filtra comandos por nombre, descripción o código
+- 📂 **Organización por categorías**: Comandos agrupados para fácil navegación
+- 📱 **Interfaz responsive**: Diseño moderno que funciona en todos los dispositivos
+- ⚡ **Gestión completa**: CRUD completo para tecnologías y comandos
+
+## 🛠️ Stack Tecnológico
+
+- **Backend**: Ruby on Rails 8.0.3
+- **Base de Datos**: PostgreSQL 18
+- **Frontend**: HTML, CSS, Hotwire (Turbo & Stimulus)
+- **Autenticación**: BCrypt (has_secure_password)
+- **Ruby**: 3.4.1
+
+## 📋 Requisitos Previos
+
+- Ruby 3.4.1+
+- Rails 8.0+
+- PostgreSQL 17+
+- Bundler
+
+## 🚀 Instalación
+
+1. **Instalar dependencias**
+   ```bash
+   bundle install
+   ```
+
+2. **Configurar PostgreSQL**
+
+   Asegúrate de que PostgreSQL esté corriendo. Si necesitas configurar credenciales específicas, edita `config/database.yml`
+
+3. **Crear y configurar la base de datos**
+   ```bash
+   rails db:create
+   rails db:migrate
+   rails db:seed
+   ```
+
+4. **Iniciar el servidor**
+   ```bash
+   rails server
+   ```
+
+5. **Acceder a la aplicación**
+
+   Abre tu navegador en: **http://localhost:3000**
+
+## 🔑 Credenciales de Acceso
+
+Después de ejecutar `rails db:seed`:
+
+- **Email**: `admin@example.com`
+- **Contraseña**: `password123`
+
+## 📖 Uso
+
+### Como Visitante (sin login)
+
+- ✅ Ver todas las tecnologías
+- ✅ Ver todos los comandos
+- ✅ Buscar comandos
+- ✅ Filtrar comandos por tecnología
+
+### Como Usuario Autenticado
+
+Además de lo anterior:
+
+- ✅ Crear/editar/eliminar tecnologías
+- ✅ Crear/editar/eliminar comandos
+
+## 📁 Estructura
 
 ```
 commands-cheatsheet/
-├── README.md
-├── git-commands.md
-├── rails-commands.md
-├── docker-commands.md
-└── sql-queries.md
+├── app/
+│   ├── controllers/      # Lógica de controladores
+│   ├── models/           # Modelos (User, Technology, Command)
+│   ├── views/            # Vistas ERB
+│   └── assets/           # CSS y assets
+├── config/
+│   ├── database.yml      # Configuración de BD
+│   └── routes.rb         # Rutas de la aplicación
+├── db/
+│   ├── migrate/          # Migraciones
+│   └── seeds.rb          # Datos iniciales
+├── git-commands.md       # Comandos de Git (referencia)
+├── rails-commands.md     # Comandos de Rails (referencia)
+├── docker-commands.md    # Comandos de Docker (referencia)
+├── sql-queries.md        # Queries SQL (referencia)
+└── COMMANDS.md           # Índice de archivos .md
 ```
 
-## 🛠️ Tecnologías Incluidas
+## 💾 Modelos
 
-### [🔀 Git & GitHub](./git-commands.md)
-Control de versiones y colaboración
-- Manejo de ramas (branches)
-- Commits y cambios
-- Sincronización con remoto
-- Merge y rebase
-- Tags y más
+### Technology
+- `name`: Nombre de la tecnología
+- `description`: Descripción
+- `icon`: Emoji
+- Relación: `has_many :commands`
 
-### [🚂 Ruby on Rails](./rails-commands.md)
-Framework de desarrollo web
-- Servidor y consola
-- Migraciones de base de datos
-- Generadores de código
-- Testing
-- Despliegue
+### Command
+- `title`: Título del comando
+- `description`: Descripción (opcional)
+- `code`: El comando/código
+- `category`: Categoría para agrupar
+- Relación: `belongs_to :technology`
 
-### [🐳 Docker](./docker-commands.md)
-Contenedores y orquestación
-- Imágenes y contenedores
-- Docker Compose
-- Redes y volúmenes
-- Ejemplos para Rails
+### User
+- `email`: Email único
+- `password_digest`: Contraseña encriptada
 
-### [🗄️ SQL](./sql-queries.md)
-Consultas de base de datos
-- SELECT, INSERT, UPDATE, DELETE
-- JOINs y subconsultas
-- Funciones de agregación
-- Transacciones
-- Window functions
+## 🛣️ Rutas Principales
 
-## 🎯 Acceso Rápido
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/` | Página principal |
+| GET | `/technologies/:id` | Ver tecnología y comandos |
+| GET | `/search?query=...` | Búsqueda global |
+| GET | `/login` | Formulario de login |
+| POST | `/login` | Procesar login |
+| DELETE | `/logout` | Cerrar sesión |
 
-| Tecnología | Descripción | Link |
-|------------|-------------|------|
-| 🔀 Git & GitHub | Control de versiones, branches, merge | [Ver comandos →](./git-commands.md) |
-| 🚂 Ruby on Rails | Servidor, migraciones, generadores | [Ver comandos →](./rails-commands.md) |
-| 🐳 Docker | Contenedores, compose, imágenes | [Ver comandos →](./docker-commands.md) |
-| 🗄️ SQL | Queries, joins, transacciones | [Ver comandos →](./sql-queries.md) |
+## ⚡ Comandos Útiles
 
-## 📖 Cómo Usar Este Repositorio
+```bash
+# Base de datos
+rails db:create          # Crear BD
+rails db:migrate         # Ejecutar migraciones
+rails db:seed            # Cargar datos de ejemplo
+rails db:reset           # Resetear BD completa
 
-Cada archivo contiene comandos organizados por categorías con:
-- ✨ Comando
-- 📝 Descripción
-- 💡 Ejemplos prácticos
+# Servidor
+rails server             # Iniciar servidor
+rails console            # Consola interactiva
+
+# Testing
+rails test               # Ejecutar tests
+```
+
+## 📚 Archivos de Referencia
+
+Además de la aplicación web, este repositorio incluye archivos markdown con comandos:
+
+- [Git & GitHub](./git-commands.md)
+- [Ruby on Rails](./rails-commands.md)
+- [Docker](./docker-commands.md)
+- [SQL](./sql-queries.md)
+
+Ver [COMMANDS.md](./COMMANDS.md) para más detalles.
 
 ## 🤝 Contribuir
 
-Siéntete libre de agregar más comandos o tecnologías haciendo un PR.
+Para agregar comandos o tecnologías:
+
+1. Inicia sesión en la aplicación
+2. Crea una nueva tecnología o selecciona una existente
+3. Agrega comandos con descripción y categoría
 
 ---
 
-*Mantén este repositorio como referencia rápida en tu desarrollo diario* 💪
+**Desarrollado con Ruby on Rails** | *Tus comandos de desarrollo en un solo lugar* ⚡

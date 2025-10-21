@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Commands Cheatsheet" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <div class="navbar-brand">
+          <%= link_to "Commands Cheatsheet", root_path, class: "logo" %>
+        </div>
+        <div class="navbar-menu">
+          <%= form_with url: search_path, method: :get, class: "search-form" do |f| %>
+            <%= f.text_field :query, placeholder: "Buscar comandos...", value: params[:query], class: "search-input" %>
+            <%= f.submit "Buscar", class: "btn btn-search" %>
+          <% end %>
+          <div class="navbar-actions">
+            <% if logged_in? %>
+              <%= link_to "Nueva Tecnología", new_technology_path, class: "btn btn-primary" %>
+              <%= button_to "Cerrar Sesión", logout_path, method: :delete, class: "btn btn-secondary" %>
+            <% else %>
+              <%= link_to "Iniciar Sesión", login_path, class: "btn btn-primary" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <% if flash[:notice] %>
+      <div class="flash notice"><%= flash[:notice] %></div>
+    <% end %>
+    <% if flash[:alert] %>
+      <div class="flash alert"><%= flash[:alert] %></div>
+    <% end %>
+
+    <main class="container">
+      <%= yield %>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Commands Cheatsheet - Tus comandos de desarrollo en un solo lugar</p>
+      </div>
+    </footer>
+  </body>
+</html>
